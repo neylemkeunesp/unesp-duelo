@@ -754,7 +754,7 @@ button.role-badge:hover { transform: translateY(-1px); border-color: var(--accen
   font-weight: 800;
   color: var(--ink);
   line-height: 1.2;
-  margin: 2px 0 6px;
+  margin: 2px 0 0;
   font-variant-numeric: tabular-nums;
 }
 .attr-btn-value .unit {

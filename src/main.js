@@ -81,20 +81,6 @@ function formatBtnValue(value, attr) {
   return esc(full);
 }
 
-function attrStrength(val, a) {
-  const v = Number(val);
-  const n = data.cards.length;
-  let wins = 0;
-  let ties = 0;
-  data.cards.forEach((c) => {
-    const ov = Number(c.values[a.key]);
-    if (a.direction === 'high' ? v > ov : v < ov) wins++;
-    else if (v === ov) ties++;
-  });
-  const score = (wins + 0.5 * Math.max(0, ties - 1)) / Math.max(1, n - 1);
-  return Math.round(Math.max(4, Math.min(100, score * 100)));
-}
-
 function heroArtSvg() {
   return `
     <svg class="hero-art" viewBox="0 0 720 168" role="img" aria-label="Ilustração do campus universitário e medalhão de 50 anos da Unesp">
@@ -585,21 +571,18 @@ function renderChoose() {
             <div class="attr-buttons">
               ${data.attributes.map((a) => {
                 const dir = selectedAttr === a.key && pendingNitro ? (a.direction === 'high' ? 'low' : 'high') : a.direction;
-                const strength = attrStrength(card.values[a.key], a);
                 return `
                   <button class="attr-btn ${selectedAttr === a.key ? 'selected' : ''}" data-attr="${a.key}">
                     <span class="attr-btn-icon">${attrIcon(a.key)}</span>
                     <span class="attr-btn-main">
                       <span class="attr-btn-label">${esc(a.label)}</span>
                       <span class="attr-btn-value">${formatBtnValue(card.values[a.key], a)}</span>
-                      <span class="attr-strength" aria-hidden="true"><span class="attr-strength-fill" style="width:${strength}%"></span></span>
                     </span>
                     <span class="attr-btn-dir ${dir}">${dir === 'high' ? '▲ maior' : '▼ menor'}</span>
                   </button>
                 `;
               }).join('')}
             </div>
-            <p class="strength-legend">Barra = força estimada no baralho</p>
             ${canNitro ? `
               <label class="nitro-choice ${pendingNitro ? 'on' : ''}">
                 <input type="checkbox" id="nitroToggleRound" ${pendingNitro ? 'checked' : ''} />
