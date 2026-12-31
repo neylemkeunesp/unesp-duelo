@@ -434,7 +434,9 @@ function renderScoreboard() {
   return `
     <div class="scoreboard">
       ${state.players.map((p, idx) => {
-        const active = idx === state.currentPlayerIndex && state.phase !== 'gameover';
+        const isTurn = idx === state.currentPlayerIndex && state.phase === 'choose';
+        const isRoundWinner = state.phase === 'reveal' && state.lastResult && state.lastResult.winnerPlayerId === p.id;
+        const active = isTurn || isRoundWinner;
         const out = p.pile.length === 0;
         const pct = (p.pile.length / total) * 100;
         return `
@@ -443,7 +445,8 @@ function renderScoreboard() {
               <span class="score-name">${p.isAI ? '🤖 ' : ''}${esc(p.name)}</span>
               <span class="score-count">${p.pile.length}</span>
             </div>
-            ${active ? '<div class="turn-pill"><span class="pulse-dot"></span>NA VEZ</div>' : ''}
+            ${isTurn ? '<div class="turn-pill"><span class="pulse-dot"></span>NA VEZ</div>' : ''}
+            ${isRoundWinner ? '<div class="turn-pill win-pill">VENCEU</div>' : ''}
             <div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div>
             ${state.nitroMode ? `<div class="nitro-tag ${p.nitroAvailable ? '' : 'used'}">${p.nitroAvailable ? '⚡ Reviravolta' : 'Reviravolta usada'}</div>` : ''}
           </div>
@@ -677,7 +680,6 @@ function renderReveal() {
         <div class="reveal-head">
           <div class="reveal-head-top">
             <p class="eyebrow">Atributo disputado</p>
-            <button type="button" class="btn small ghost focus-attr-btn" id="toggleFocusAttr">Focar no atributo</button>
           </div>
           <h2 class="reveal-attr"><span class="attr-hero-icon">${attrIcon(attr.key)}</span> ${esc(attr.label)} <span class="dir-pill ${attr.direction}">${attr.direction === 'high' ? '▲ maior vence' : '▼ menor vence'}</span></h2>
           ${r.inverted ? '<div class="banner nitro-banner">⚡ Reviravolta ativada — direção invertida!</div>' : ''}
@@ -686,6 +688,12 @@ function renderReveal() {
             ${winner
               ? `🏆 <strong>${winner.playerName && state.players.find((p) => p.id === winner.playerId)?.isAI ? '🤖 ' : ''}${esc(winner.playerName)}</strong> venceu a rodada com <strong>${esc(winner.card.name)}</strong> (${esc(formatValue(winner.value, attr))})`
               : `🤝 Empate! ${esc(tieNames.join(' × '))} vão desempatar. As ${r.entries.length} cartas ficaram no monte de disputa.`}
+          </div>
+          <div class="reveal-actions">
+            ${isGameOver
+              ? `<button class="btn primary big" id="toGameOver">Ver resultado final</button>`
+              : `<button class="btn primary big" id="nextRound">${r.tie ? 'Fazer desempate' : 'Próxima rodada'}</button>`}
+            <button type="button" class="btn ghost focus-attr-btn" id="toggleFocusAttr">Focar no atributo</button>
           </div>
         </div>
 
@@ -711,11 +719,7 @@ function renderReveal() {
           `; }).join('')}
         </div>
 
-        <div class="reveal-actions">
-          ${isGameOver
-            ? `<button class="btn primary big" id="toGameOver">Ver resultado final</button>`
-            : `<button class="btn primary big" id="nextRound">${r.tie ? 'Fazer desempate' : 'Próxima rodada'}</button>`}
-        </div>
+
       </section>
     </div>
   `;
