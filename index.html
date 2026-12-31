@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        var t = localStorage.getItem('unesp-duelo-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+    </script>
+    <title>Unesp 50 Anos: Duelo de Unidades</title>
+    <meta name="description" content="Jogo de cartas das unidades da Unesp (edição 50 anos). Jogador 1 contra IAs ou 2 a 4 pessoas." />
+    <meta name="theme-color" content="#0d131f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%231d4e89'/%3E%3Crect x='10' y='10' width='44' height='44' rx='6' fill='%23fffaf2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Impact,sans-serif' font-size='24' fill='%231d4e89'%3E50%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
