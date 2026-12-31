@@ -1,5 +1,8 @@
 # Unesp 50 Anos: Duelo de Unidades
 
+> 🎮 **Jogar online (GitHub Pages):** [https://neylemkeunesp.github.io/unesp-duelo/](https://neylemkeunesp.github.io/unesp-duelo/)
+
+
 Jogo de cartas web para comemorar os **50 anos da UNESP (1976–2026)**. Inspirado no clima do Super Trunfo, mas com nome, identidade e regras próprias. Projeto independente de fãs, sem vínculo oficial com a Universidade Estadual Paulista Júlio de Mesquita Filho.
 
 Por padrão, **o Jogador 1 é humano (você)** — e começa a partida — e os demais jogadores são **IAs 🤖** que jogam sozinhas. Na montagem da mesa dá para alternar qualquer assento (2, 3, 4) entre 🤖 IA e 👤 Humano para jogar com amigos e família no modo passa-e-joga (com cortina de privacidade quando há mais de um humano).
